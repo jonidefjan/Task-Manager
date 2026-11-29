@@ -1,5 +1,5 @@
-import { renderHook, act, waitFor } from '@testing-library/react';
-import { useTasks } from '../hooks/useTasks';
+import { renderHook, act, waitFor } from "@testing-library/react";
+import { useTasks } from "../hooks/useTasks";
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -19,16 +19,16 @@ const localStorageMock = (() => {
   };
 })();
 
-Object.defineProperty(window, 'localStorage', {
+Object.defineProperty(window, "localStorage", {
   value: localStorageMock,
 });
 
-describe('useTasks', () => {
+describe("useTasks", () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('initializes with empty tasks array', async () => {
+  it("initializes with empty tasks array", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -37,12 +37,12 @@ describe('useTasks', () => {
 
     expect(result.current.tasks).toEqual([]);
     expect(result.current.filteredTasks).toEqual([]);
-    expect(result.current.currentFilter).toBe('all');
+    expect(result.current.currentFilter).toBe("all");
     expect(result.current.editingTaskId).toBe(null);
     expect(result.current.error).toBe(null);
   });
 
-  it('creates a new task', async () => {
+  it("creates a new task", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -50,18 +50,18 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Test task' });
+      await result.current.addTask({ title: "Test task" });
     });
 
     await waitFor(() => {
       expect(result.current.tasks).toHaveLength(1);
     });
 
-    expect(result.current.tasks[0].title).toBe('Test task');
-    expect(result.current.tasks[0].status).toBe('pending');
+    expect(result.current.tasks[0].title).toBe("Test task");
+    expect(result.current.tasks[0].status).toBe("pending");
   });
 
-  it('deletes a task', async () => {
+  it("deletes a task", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -69,7 +69,7 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Task to delete' });
+      await result.current.addTask({ title: "Task to delete" });
     });
 
     await waitFor(() => {
@@ -85,7 +85,7 @@ describe('useTasks', () => {
     expect(result.current.tasks).toHaveLength(0);
   });
 
-  it('filters tasks by status', async () => {
+  it("filters tasks by status", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -93,8 +93,8 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Pending task' });
-      await result.current.addTask({ title: 'Completed task' });
+      await result.current.addTask({ title: "Pending task" });
+      await result.current.addTask({ title: "Completed task" });
     });
 
     await waitFor(() => {
@@ -108,27 +108,27 @@ describe('useTasks', () => {
     });
 
     act(() => {
-      result.current.setFilter('active');
+      result.current.setFilter("active");
     });
 
     expect(result.current.filteredTasks).toHaveLength(1);
-    expect(result.current.filteredTasks[0].status).toBe('pending');
+    expect(result.current.filteredTasks[0].status).toBe("pending");
 
     act(() => {
-      result.current.setFilter('completed');
+      result.current.setFilter("completed");
     });
 
     expect(result.current.filteredTasks).toHaveLength(1);
-    expect(result.current.filteredTasks[0].status).toBe('completed');
+    expect(result.current.filteredTasks[0].status).toBe("completed");
 
     act(() => {
-      result.current.setFilter('all');
+      result.current.setFilter("all");
     });
 
     expect(result.current.filteredTasks).toHaveLength(2);
   });
 
-  it('calculates stats correctly', async () => {
+  it("calculates stats correctly", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -136,9 +136,9 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Task 1' });
-      await result.current.addTask({ title: 'Task 2' });
-      await result.current.addTask({ title: 'Task 3' });
+      await result.current.addTask({ title: "Task 1" });
+      await result.current.addTask({ title: "Task 2" });
+      await result.current.addTask({ title: "Task 3" });
     });
 
     await waitFor(() => {
@@ -157,7 +157,7 @@ describe('useTasks', () => {
     expect(result.current.stats.completionRate).toBe(33);
   });
 
-  it('manages editing state', async () => {
+  it("manages editing state", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -165,7 +165,7 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Test task' });
+      await result.current.addTask({ title: "Test task" });
     });
 
     await waitFor(() => {
@@ -189,7 +189,7 @@ describe('useTasks', () => {
     expect(result.current.editingTaskId).toBe(null);
   });
 
-  it('clears completed tasks', async () => {
+  it("clears completed tasks", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -197,8 +197,8 @@ describe('useTasks', () => {
     });
 
     await act(async () => {
-      await result.current.addTask({ title: 'Pending task' });
-      await result.current.addTask({ title: 'Completed task' });
+      await result.current.addTask({ title: "Pending task" });
+      await result.current.addTask({ title: "Completed task" });
     });
 
     await waitFor(() => {
@@ -218,10 +218,10 @@ describe('useTasks', () => {
     });
 
     expect(result.current.tasks).toHaveLength(1);
-    expect(result.current.tasks[0].status).toBe('pending');
+    expect(result.current.tasks[0].status).toBe("pending");
   });
 
-  it('handles errors gracefully', async () => {
+  it("handles errors gracefully", async () => {
     const { result } = renderHook(() => useTasks());
 
     await waitFor(() => {
@@ -231,7 +231,7 @@ describe('useTasks', () => {
     // Test error handling for invalid task creation
     await act(async () => {
       try {
-        await result.current.addTask({ title: '' });
+        await result.current.addTask({ title: "" });
       } catch {
         // Expected to throw
       }
@@ -246,8 +246,8 @@ describe('useTasks', () => {
     expect(result.current.error).toBe(null);
   });
 
-  it('handles invalid localStorage data gracefully', async () => {
-    localStorage.setItem('tasks', 'invalid json');
+  it("handles invalid localStorage data gracefully", async () => {
+    localStorage.setItem("tasks", "invalid json");
 
     const { result } = renderHook(() => useTasks());
 

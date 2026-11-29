@@ -2,12 +2,12 @@
  * Task item component for displaying and editing individual tasks
  */
 
-import { useState, useCallback } from 'react';
-import { Button } from '../../atoms/Button/Button';
-import { Input } from '../../atoms/Input/Input';
-import { Checkbox } from '../../atoms/Checkbox/Checkbox';
-import type { TaskItemProps } from '../../../types/components';
-import './TaskItem.css';
+import { useState, useCallback } from "react";
+import { Button } from "../../atoms/Button/Button";
+import { Input } from "../../atoms/Input/Input";
+import { Checkbox } from "../../atoms/Checkbox/Checkbox";
+import type { TaskItemProps } from "../../../types/components";
+import "./TaskItem.css";
 
 export const TaskItem = ({
   task,
@@ -17,11 +17,11 @@ export const TaskItem = ({
   onSaveEdit,
   onCancelEdit,
   isEditing = false,
-  className = '',
+  className = "",
   testId,
 }: TaskItemProps) => {
   const [editValue, setEditValue] = useState(task.title);
-  const isCompleted = task.status === 'completed';
+  const isCompleted = task.status === "completed";
 
   const handleToggle = useCallback(() => {
     onToggleStatus(task.id);
@@ -52,34 +52,34 @@ export const TaskItem = ({
 
   const handleKeyDown = useCallback(
     (key: string) => {
-      if (key === 'Enter') {
+      if (key === "Enter") {
         handleSaveEdit();
-      } else if (key === 'Escape') {
+      } else if (key === "Escape") {
         handleCancelEdit();
       }
     },
-    [handleSaveEdit, handleCancelEdit]
+    [handleSaveEdit, handleCancelEdit],
   );
 
   const itemStyles = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
-    padding: '12px 0',
-    borderBottom: '1px solid #f1f5f9',
-    backgroundColor: isCompleted ? '#f8fafc' : 'transparent',
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    padding: "12px 0",
+    borderBottom: "1px solid #f1f5f9",
+    backgroundColor: isCompleted ? "#f8fafc" : "transparent",
   };
 
   const textStyles = {
     flex: 1,
-    textDecoration: isCompleted ? 'line-through' : 'none',
-    color: isCompleted ? '#64748b' : '#1e293b',
-    cursor: 'pointer',
+    textDecoration: isCompleted ? "line-through" : "none",
+    color: isCompleted ? "#64748b" : "#1e293b",
+    cursor: "pointer",
   };
 
   const actionsStyles = {
-    display: 'flex',
-    gap: '8px',
+    display: "flex",
+    gap: "8px",
   };
 
   return (
@@ -91,7 +91,7 @@ export const TaskItem = ({
       />
 
       {isEditing ? (
-        <div style={{ flex: 1, display: 'flex', gap: '8px' }}>
+        <div style={{ flex: 1, display: "flex", gap: "8px" }}>
           <Input
             value={editValue}
             onChange={setEditValue}
@@ -100,16 +100,16 @@ export const TaskItem = ({
             testId={`${testId}-edit-input`}
           />
           <Button
-            variant='primary'
-            size='small'
+            variant="primary"
+            size="small"
             onClick={handleSaveEdit}
             testId={`${testId}-save`}
           >
             Save
           </Button>
           <Button
-            variant='secondary'
-            size='small'
+            variant="secondary"
+            size="small"
             onClick={handleCancelEdit}
             testId={`${testId}-cancel`}
           >
@@ -127,16 +127,16 @@ export const TaskItem = ({
           </span>
           <div style={actionsStyles}>
             <Button
-              variant='secondary'
-              size='small'
+              variant="secondary"
+              size="small"
               onClick={handleStartEdit}
               testId={`${testId}-edit`}
             >
               Edit
             </Button>
             <Button
-              variant='danger'
-              size='small'
+              variant="danger"
+              size="small"
               onClick={handleDelete}
               testId={`${testId}-delete`}
             >

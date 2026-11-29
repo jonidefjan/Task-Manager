@@ -2,9 +2,9 @@
  * Task list component with optimized rendering
  */
 
-import { memo, useMemo } from 'react';
-import { TaskItem } from '../molecules/TaskItem/TaskItem';
-import type { TaskListProps } from '../../types/components';
+import { memo, useMemo } from "react";
+import { TaskItem } from "../molecules/TaskItem/TaskItem";
+import type { TaskListProps } from "../../types/components";
 
 export const TaskList = memo(
   ({
@@ -18,21 +18,21 @@ export const TaskList = memo(
     testId,
   }: TaskListProps) => {
     const listStyles = {
-      display: 'flex',
-      flexDirection: 'column' as const,
-      gap: '8px',
+      display: "flex",
+      flexDirection: "column" as const,
+      gap: "8px",
     };
 
     const emptyStyles = {
-      textAlign: 'center' as const,
-      padding: '48px 24px',
-      color: '#64748b',
-      fontSize: '16px',
-      fontStyle: 'italic' as const,
+      textAlign: "center" as const,
+      padding: "48px 24px",
+      color: "#64748b",
+      fontSize: "16px",
+      fontStyle: "italic" as const,
     };
 
     const taskItems = useMemo(() => {
-      return tasks.map(task => (
+      return tasks.map((task) => (
         <TaskItem
           key={task.id}
           task={task}
@@ -65,11 +65,11 @@ export const TaskList = memo(
     }
 
     return (
-      <div style={listStyles} data-testid={testId} role='list'>
+      <div style={listStyles} data-testid={testId} role="list">
         {taskItems}
       </div>
     );
-  }
+  },
 );
 
-TaskList.displayName = 'TaskList';
+TaskList.displayName = "TaskList";
