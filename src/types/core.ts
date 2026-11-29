@@ -3,8 +3,8 @@
  */
 
 export type TaskId = string;
-export type TaskStatus = 'pending' | 'completed';
-export type FilterType = 'all' | 'active' | 'completed';
+export type TaskStatus = "pending" | "completed";
+export type FilterType = "all" | "active" | "completed";
 
 export interface TaskEntity {
   readonly id: TaskId;

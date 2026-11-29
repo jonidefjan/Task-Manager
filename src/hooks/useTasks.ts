@@ -2,16 +2,16 @@
  * Custom hooks for task management with advanced patterns
  */
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from "react";
 import type {
   TaskEntity,
   TaskId,
   TaskCreationData,
   FilterType,
   TaskStats,
-} from '../types/core';
-import { TaskService } from '../services/TaskService';
-import { TaskRepository } from '../repositories/TaskRepository';
+} from "../types/core";
+import { TaskService } from "../services/TaskService";
+import { TaskRepository } from "../repositories/TaskRepository";
 
 interface UseTasksOptions {
   autoSave?: boolean;
@@ -43,7 +43,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
   const { sortByCreation = true } = options;
 
   const [tasks, setTasks] = useState<TaskEntity[]>([]);
-  const [currentFilter, setCurrentFilter] = useState<FilterType>('all');
+  const [currentFilter, setCurrentFilter] = useState<FilterType>("all");
   const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +65,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
         }
       } catch (err) {
         if (isMounted) {
-          setError(err instanceof Error ? err.message : 'Failed to load tasks');
+          setError(err instanceof Error ? err.message : "Failed to load tasks");
         }
       } finally {
         if (isMounted) {
@@ -87,10 +87,10 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
       try {
         await repository.save(task);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to save task');
+        setError(err instanceof Error ? err.message : "Failed to save task");
       }
     },
-    [repository]
+    [repository],
   );
 
   // Memoized sorted tasks
@@ -113,7 +113,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
   // Error handler
   const handleError = useCallback((err: unknown) => {
     setError(
-      err instanceof Error ? err.message : 'An unexpected error occurred'
+      err instanceof Error ? err.message : "An unexpected error occurred",
     );
   }, []);
 
@@ -122,7 +122,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
     async (data: TaskCreationData) => {
       try {
         const newTask = taskService.createTask(data);
-        setTasks(prev => [...prev, newTask]);
+        setTasks((prev) => [...prev, newTask]);
         await saveTask(newTask);
         setError(null);
       } catch (err) {
@@ -130,21 +130,21 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
         throw err;
       }
     },
-    [taskService, saveTask, handleError]
+    [taskService, saveTask, handleError],
   );
 
   // Update task
   const updateTask = useCallback(
     async (id: TaskId, title: string) => {
       try {
-        const taskToUpdate = tasks.find(task => task.id === id);
+        const taskToUpdate = tasks.find((task) => task.id === id);
         if (!taskToUpdate) {
-          throw new Error('Task not found');
+          throw new Error("Task not found");
         }
 
         const updatedTask = taskService.updateTask(taskToUpdate, { title });
-        setTasks(prev =>
-          prev.map(task => (task.id === id ? updatedTask : task))
+        setTasks((prev) =>
+          prev.map((task) => (task.id === id ? updatedTask : task)),
         );
         await saveTask(updatedTask);
 
@@ -157,26 +157,26 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
         throw err;
       }
     },
-    [tasks, taskService, saveTask, editingTaskId, handleError]
+    [tasks, taskService, saveTask, editingTaskId, handleError],
   );
 
   // Toggle task status
   const toggleTaskStatus = useCallback(
     async (id: TaskId) => {
       try {
-        const taskToToggle = tasks.find(task => task.id === id);
+        const taskToToggle = tasks.find((task) => task.id === id);
         if (!taskToToggle) {
-          throw new Error('Task not found');
+          throw new Error("Task not found");
         }
 
         const newStatus =
-          taskToToggle.status === 'completed' ? 'pending' : 'completed';
+          taskToToggle.status === "completed" ? "pending" : "completed";
         const updatedTask = taskService.updateTask(taskToToggle, {
           status: newStatus,
         });
 
-        setTasks(prev =>
-          prev.map(task => (task.id === id ? updatedTask : task))
+        setTasks((prev) =>
+          prev.map((task) => (task.id === id ? updatedTask : task)),
         );
         await saveTask(updatedTask);
 
@@ -189,7 +189,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
         throw err;
       }
     },
-    [tasks, taskService, saveTask, editingTaskId, handleError]
+    [tasks, taskService, saveTask, editingTaskId, handleError],
   );
 
   // Delete task
@@ -197,7 +197,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
     async (id: TaskId) => {
       try {
         await repository.delete(id);
-        setTasks(prev => prev.filter(task => task.id !== id));
+        setTasks((prev) => prev.filter((task) => task.id !== id));
 
         if (editingTaskId === id) {
           setEditingTaskId(null);
@@ -208,7 +208,7 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
         throw err;
       }
     },
-    [repository, editingTaskId, handleError]
+    [repository, editingTaskId, handleError],
   );
 
   // Set filter
@@ -229,13 +229,15 @@ export function useTasks(options: UseTasksOptions = {}): UseTasksReturn {
   // Clear completed tasks
   const clearCompleted = useCallback(async () => {
     try {
-      const completedTasks = tasks.filter(task => task.status === 'completed');
+      const completedTasks = tasks.filter(
+        (task) => task.status === "completed",
+      );
 
       for (const task of completedTasks) {
         await repository.delete(task.id);
       }
 
-      setTasks(prev => prev.filter(task => task.status !== 'completed'));
+      setTasks((prev) => prev.filter((task) => task.status !== "completed"));
       setError(null);
     } catch (err) {
       handleError(err);

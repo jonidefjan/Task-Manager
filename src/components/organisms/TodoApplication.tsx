@@ -2,21 +2,21 @@
  * Main application component with advanced state management
  */
 
-import { memo, Suspense } from 'react';
-import { useTasks } from '../../hooks/useTasks';
-import { TaskForm } from '../molecules/TaskForm/TaskForm';
-import { TaskList } from './TaskList';
-import { TaskFilter } from '../molecules/TaskFilter/TaskFilter';
+import { memo, Suspense } from "react";
+import { useTasks } from "../../hooks/useTasks";
+import { TaskForm } from "../molecules/TaskForm/TaskForm";
+import { TaskList } from "./TaskList";
+import { TaskFilter } from "../molecules/TaskFilter/TaskFilter";
 
 const LoadingSpinner = memo(() => (
   <div
     style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      minHeight: '200px',
-      fontSize: '18px',
-      color: '#64748b',
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      minHeight: "200px",
+      fontSize: "18px",
+      color: "#64748b",
     }}
   >
     Loading tasks...
@@ -27,32 +27,32 @@ const ErrorBoundary = memo(
   ({ error, onClear }: { error: string; onClear: () => void }) => (
     <div
       style={{
-        padding: '16px',
-        backgroundColor: '#fef2f2',
-        border: '1px solid #fecaca',
-        borderRadius: '8px',
-        margin: '16px 0',
+        padding: "16px",
+        backgroundColor: "#fef2f2",
+        border: "1px solid #fecaca",
+        borderRadius: "8px",
+        margin: "16px 0",
       }}
     >
-      <div style={{ color: '#dc2626', fontWeight: 500, marginBottom: '8px' }}>
+      <div style={{ color: "#dc2626", fontWeight: 500, marginBottom: "8px" }}>
         Error
       </div>
-      <div style={{ color: '#7f1d1d', marginBottom: '12px' }}>{error}</div>
+      <div style={{ color: "#7f1d1d", marginBottom: "12px" }}>{error}</div>
       <button
         onClick={onClear}
         style={{
-          padding: '6px 12px',
-          backgroundColor: '#dc2626',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
+          padding: "6px 12px",
+          backgroundColor: "#dc2626",
+          color: "white",
+          border: "none",
+          borderRadius: "4px",
+          cursor: "pointer",
         }}
       >
         Dismiss
       </button>
     </div>
-  )
+  ),
 );
 
 const TaskStats = memo(
@@ -67,21 +67,21 @@ const TaskStats = memo(
   }) => (
     <div
       style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        padding: '16px',
-        backgroundColor: '#f8fafc',
-        borderRadius: '8px',
-        margin: '16px 0',
-        fontSize: '14px',
-        color: '#475569',
+        display: "flex",
+        justifyContent: "space-between",
+        padding: "16px",
+        backgroundColor: "#f8fafc",
+        borderRadius: "8px",
+        margin: "16px 0",
+        fontSize: "14px",
+        color: "#475569",
       }}
     >
       <span>Total: {total}</span>
       <span>Completed: {completed}</span>
       <span>Pending: {pending}</span>
     </div>
-  )
+  ),
 );
 
 export const TodoApplication = memo(() => {
@@ -107,28 +107,28 @@ export const TodoApplication = memo(() => {
   });
 
   const containerStyles = {
-    maxWidth: '768px',
-    margin: '0 auto',
-    padding: '24px',
+    maxWidth: "768px",
+    margin: "0 auto",
+    padding: "24px",
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   };
 
   const headerStyles = {
-    textAlign: 'center' as const,
-    marginBottom: '32px',
+    textAlign: "center" as const,
+    marginBottom: "32px",
   };
 
   const titleStyles = {
-    fontSize: '36px',
+    fontSize: "36px",
     fontWeight: 700,
-    color: '#1e293b',
-    margin: '0 0 8px 0',
+    color: "#1e293b",
+    margin: "0 0 8px 0",
   };
 
   const subtitleStyles = {
-    fontSize: '18px',
-    color: '#64748b',
+    fontSize: "18px",
+    color: "#64748b",
     margin: 0,
   };
 
@@ -157,7 +157,7 @@ export const TodoApplication = memo(() => {
         pending={stats.pending}
       />
 
-      <TaskForm onSubmit={addTask} testId='task-form' />
+      <TaskForm onSubmit={addTask} testId="task-form" />
 
       <TaskFilter
         currentFilter={currentFilter}
@@ -165,7 +165,7 @@ export const TodoApplication = memo(() => {
         completedCount={stats.completed}
         onFilterChange={setFilter}
         onClearCompleted={clearCompleted}
-        testId='task-filter'
+        testId="task-filter"
       />
 
       <TaskList
@@ -176,16 +176,16 @@ export const TodoApplication = memo(() => {
         onStartEdit={startEditing}
         onSaveEdit={updateTask}
         onCancelEdit={cancelEditing}
-        testId='task-list'
+        testId="task-list"
       />
 
       {filteredTasks.length === 0 && stats.total > 0 && (
         <div
           style={{
-            textAlign: 'center',
-            padding: '48px 24px',
-            color: '#64748b',
-            fontSize: '16px',
+            textAlign: "center",
+            padding: "48px 24px",
+            color: "#64748b",
+            fontSize: "16px",
           }}
         >
           No tasks match the current filter
@@ -195,10 +195,10 @@ export const TodoApplication = memo(() => {
       {stats.total === 0 && (
         <div
           style={{
-            textAlign: 'center',
-            padding: '48px 24px',
-            color: '#64748b',
-            fontSize: '16px',
+            textAlign: "center",
+            padding: "48px 24px",
+            color: "#64748b",
+            fontSize: "16px",
           }}
         >
           No tasks yet. Create your first task above!
@@ -208,4 +208,4 @@ export const TodoApplication = memo(() => {
   );
 });
 
-TodoApplication.displayName = 'TodoApplication';
+TodoApplication.displayName = "TodoApplication";

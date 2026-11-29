@@ -2,9 +2,9 @@
  * Enhanced Input component with validation and accessibility features
  */
 
-import { memo, forwardRef, useCallback } from 'react';
-import type { InputProps } from '../../../types/components';
-import './Input.css';
+import { memo, forwardRef, useCallback } from "react";
+import type { InputProps } from "../../../types/components";
+import "./Input.css";
 
 const Input = memo(
   forwardRef<HTMLInputElement, InputProps>(
@@ -18,30 +18,30 @@ const Input = memo(
         onChange,
         onBlur,
         onKeyDown,
-        className = '',
+        className = "",
         testId,
       },
-      ref
+      ref,
     ) => {
       const baseStyles = {
-        width: '100%',
-        padding: '12px 16px',
-        fontSize: '16px',
-        lineHeight: '24px',
-        border: '2px solid #e2e8f0',
-        borderRadius: '8px',
-        backgroundColor: disabled ? '#f8fafc' : '#ffffff',
-        color: disabled ? '#94a3b8' : '#1e293b',
-        outline: 'none',
-        transition: 'all 0.2s ease-in-out',
-        fontFamily: 'inherit',
-        boxSizing: 'border-box' as const,
+        width: "100%",
+        padding: "12px 16px",
+        fontSize: "16px",
+        lineHeight: "24px",
+        border: "2px solid #e2e8f0",
+        borderRadius: "8px",
+        backgroundColor: disabled ? "#f8fafc" : "#ffffff",
+        color: disabled ? "#94a3b8" : "#1e293b",
+        outline: "none",
+        transition: "all 0.2s ease-in-out",
+        fontFamily: "inherit",
+        boxSizing: "border-box" as const,
       };
 
       const focusStyles = {
         ...baseStyles,
-        borderColor: '#3b82f6',
-        boxShadow: '0 0 0 3px rgba(59, 130, 246, 0.1)',
+        borderColor: "#3b82f6",
+        boxShadow: "0 0 0 3px rgba(59, 130, 246, 0.1)",
       };
 
       const handleChange = useCallback(
@@ -50,7 +50,7 @@ const Input = memo(
             onChange(event.target.value);
           }
         },
-        [onChange, disabled]
+        [onChange, disabled],
       );
 
       const handleKeyDown = useCallback(
@@ -59,7 +59,7 @@ const Input = memo(
             onKeyDown(event.key);
           }
         },
-        [onKeyDown]
+        [onKeyDown],
       );
 
       const handleBlur = useCallback(() => {
@@ -71,7 +71,7 @@ const Input = memo(
       return (
         <input
           ref={ref}
-          type='text'
+          type="text"
           value={value}
           placeholder={placeholder}
           disabled={disabled}
@@ -83,19 +83,19 @@ const Input = memo(
           className={className}
           data-testid={testId}
           style={baseStyles}
-          onFocus={e => {
+          onFocus={(e) => {
             Object.assign(e.target.style, focusStyles);
           }}
-          onBlurCapture={e => {
+          onBlurCapture={(e) => {
             Object.assign(e.target.style, baseStyles);
           }}
           aria-label={placeholder}
         />
       );
-    }
-  )
+    },
+  ),
 );
 
-Input.displayName = 'Input';
+Input.displayName = "Input";
 
 export { Input };

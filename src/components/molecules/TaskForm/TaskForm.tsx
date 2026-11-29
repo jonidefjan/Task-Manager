@@ -2,19 +2,19 @@
  * Task form component for creating new tasks
  */
 
-import { useState, useCallback } from 'react';
-import { Button } from '../../atoms/Button/Button';
-import { Input } from '../../atoms/Input/Input';
-import type { TaskFormProps } from '../../../types/components';
-import './TaskForm.css';
+import { useState, useCallback } from "react";
+import { Button } from "../../atoms/Button/Button";
+import { Input } from "../../atoms/Input/Input";
+import type { TaskFormProps } from "../../../types/components";
+import "./TaskForm.css";
 
 export const TaskForm = ({
   onSubmit,
   isLoading = false,
-  className = '',
+  className = "",
   testId,
 }: TaskFormProps) => {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
 
   const handleSubmit = useCallback(
     (event: React.FormEvent<HTMLFormElement>) => {
@@ -22,27 +22,27 @@ export const TaskForm = ({
       const trimmedValue = inputValue.trim();
       if (trimmedValue && !isLoading) {
         onSubmit({ title: trimmedValue });
-        setInputValue('');
+        setInputValue("");
       }
     },
-    [inputValue, isLoading, onSubmit]
+    [inputValue, isLoading, onSubmit],
   );
 
   const handleKeyDown = useCallback(
     (key: string) => {
-      if (key === 'Enter' && inputValue.trim() && !isLoading) {
+      if (key === "Enter" && inputValue.trim() && !isLoading) {
         onSubmit({ title: inputValue.trim() });
-        setInputValue('');
+        setInputValue("");
       }
     },
-    [inputValue, isLoading, onSubmit]
+    [inputValue, isLoading, onSubmit],
   );
 
   const formStyles = {
-    display: 'flex',
-    gap: '12px',
-    padding: '20px 0',
-    borderBottom: '1px solid #e2e8f0',
+    display: "flex",
+    gap: "12px",
+    padding: "20px 0",
+    borderBottom: "1px solid #e2e8f0",
   };
 
   return (
@@ -57,19 +57,19 @@ export const TaskForm = ({
           value={inputValue}
           onChange={setInputValue}
           onKeyDown={handleKeyDown}
-          placeholder='What needs to be done?'
+          placeholder="What needs to be done?"
           disabled={isLoading}
           autoFocus
           testId={`${testId}-input`}
         />
       </div>
       <Button
-        type='submit'
-        variant='primary'
+        type="submit"
+        variant="primary"
         disabled={!inputValue.trim() || isLoading}
         testId={`${testId}-submit`}
       >
-        {isLoading ? 'Adding...' : 'Add Task'}
+        {isLoading ? "Adding..." : "Add Task"}
       </Button>
     </form>
   );

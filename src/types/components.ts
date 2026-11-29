@@ -2,8 +2,8 @@
  * Component prop interfaces following strict typing conventions
  */
 
-import type { ReactNode } from 'react';
-import type { TaskEntity, TaskId, TaskCreationData, FilterType } from './core';
+import type { ReactNode } from "react";
+import type { TaskEntity, TaskId, TaskCreationData, FilterType } from "./core";
 
 export interface BaseComponentProps {
   readonly className?: string;
@@ -12,11 +12,11 @@ export interface BaseComponentProps {
 
 export interface ButtonProps extends BaseComponentProps {
   readonly children: ReactNode;
-  readonly variant?: 'primary' | 'secondary' | 'danger';
-  readonly size?: 'small' | 'medium' | 'large';
+  readonly variant?: "primary" | "secondary" | "danger";
+  readonly size?: "small" | "medium" | "large";
   readonly disabled?: boolean;
   readonly onClick?: () => void;
-  readonly type?: 'button' | 'submit';
+  readonly type?: "button" | "submit";
 }
 
 export interface InputProps extends BaseComponentProps {

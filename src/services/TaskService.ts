@@ -10,7 +10,7 @@ import type {
   TaskStats,
   FilterType,
   TaskFilter,
-} from '../types/core';
+} from "../types/core";
 
 export class TaskService {
   private static instance: TaskService;
@@ -29,13 +29,13 @@ export class TaskService {
     const title = this.sanitizeTitle(data.title);
 
     if (!this.validateTitle(title)) {
-      throw new Error('Task title must be between 1 and 255 characters');
+      throw new Error("Task title must be between 1 and 255 characters");
     }
 
     return {
       id: this.generateId(),
       title,
-      status: 'pending',
+      status: "pending",
       createdAt: now,
       updatedAt: now,
     };
@@ -48,7 +48,7 @@ export class TaskService {
     if (updates.title !== undefined) {
       const sanitizedTitle = this.sanitizeTitle(updates.title);
       if (!this.validateTitle(sanitizedTitle)) {
-        throw new Error('Task title must be between 1 and 255 characters');
+        throw new Error("Task title must be between 1 and 255 characters");
       }
       updatedTask.title = sanitizedTitle;
       hasChanges = true;
@@ -68,13 +68,13 @@ export class TaskService {
 
   public toggleTaskStatus(task: TaskEntity): TaskEntity {
     return this.updateTask(task, {
-      status: task.status === 'pending' ? 'completed' : 'pending',
+      status: task.status === "pending" ? "completed" : "pending",
     });
   }
 
   public filterTasks(
     tasks: readonly TaskEntity[],
-    filterType: FilterType
+    filterType: FilterType,
   ): TaskEntity[] {
     const filter = this.getFilter(filterType);
     return tasks.filter(filter.predicate);
@@ -82,7 +82,9 @@ export class TaskService {
 
   public calculateStats(tasks: readonly TaskEntity[]): TaskStats {
     const total = tasks.length;
-    const completed = tasks.filter(task => task.status === 'completed').length;
+    const completed = tasks.filter(
+      (task) => task.status === "completed",
+    ).length;
     const pending = total - completed;
     const completionRate =
       total > 0 ? Math.round((completed / total) * 100) : 0;
@@ -92,7 +94,7 @@ export class TaskService {
 
   public sortTasksByCreationDate(
     tasks: readonly TaskEntity[],
-    descending = false
+    descending = false,
   ): TaskEntity[] {
     return [...tasks].sort((a, b) => {
       const comparison = a.createdAt.getTime() - b.createdAt.getTime();
@@ -102,13 +104,13 @@ export class TaskService {
 
   public searchTasks(
     tasks: readonly TaskEntity[],
-    query: string
+    query: string,
   ): TaskEntity[] {
     const normalizedQuery = query.toLowerCase().trim();
     if (!normalizedQuery) return [...tasks];
 
-    return tasks.filter(task =>
-      task.title.toLowerCase().includes(normalizedQuery)
+    return tasks.filter((task) =>
+      task.title.toLowerCase().includes(normalizedQuery),
     );
   }
 
@@ -117,7 +119,7 @@ export class TaskService {
   }
 
   private sanitizeTitle(title: string): string {
-    return title.trim().replace(/\s+/g, ' ');
+    return title.trim().replace(/\s+/g, " ");
   }
 
   private validateTitle(title: string): boolean {
@@ -127,16 +129,16 @@ export class TaskService {
   private getFilter(type: FilterType): TaskFilter {
     const filters: Record<FilterType, TaskFilter> = {
       all: {
-        type: 'all',
+        type: "all",
         predicate: () => true,
       },
       active: {
-        type: 'active',
-        predicate: (task: TaskEntity) => task.status === 'pending',
+        type: "active",
+        predicate: (task: TaskEntity) => task.status === "pending",
       },
       completed: {
-        type: 'completed',
-        predicate: (task: TaskEntity) => task.status === 'completed',
+        type: "completed",
+        predicate: (task: TaskEntity) => task.status === "completed",
       },
     };
 
