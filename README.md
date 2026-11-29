@@ -1,5 +1,8 @@
 # Enterprise Task Manager
 
+[![CI](https://github.com/jonidefjan/Task-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/jonidefjan/Task-Manager/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A modern, enterprise-grade task management application built with React 19, TypeScript, and advanced architectural patterns. This project demonstrates senior-level development practices including atomic design, repository patterns, comprehensive testing, and professional code standards.
 
 ## 🚀 Features
@@ -202,7 +205,7 @@ npm run lint
 
 ## 📄 License
 
-This project is licensed under the JM77 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
