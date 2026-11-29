@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# relatório de cobertura gerado pelos testes
+coverage/
